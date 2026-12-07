@@ -1,37 +1,78 @@
-# 🛗 Controle de Elevador NXT
+# 🛗 Controle em Nuvem para Elevador Pantográfico
 
-Este projeto é uma aplicação desktop com interface gráfica para controlar um protótipo de elevador construído com hardware LEGO NXT. O sistema permite ao usuário operar o motor pelo computador ou remotamente, ajustando a potência e alternando entre os modos de operação manual e automático. ⚙️
+Sistema híbrido de acionamento e monitoramento para elevador pantográfico, integrando operação remota via aplicativo **Android**, controle local em **Python** e sincronização em tempo real através do **Firebase**.
 
-## 📱 O Aplicativo e a Integração na Nuvem ☁️
-Para expandir o controle do sistema, o projeto conta com um aplicativo mobile que funciona como o painel de um elevador real. 
+---
 
-A comunicação entre o aplicativo e o motor ocorre de forma contínua através da internet, utilizando o **Firebase Realtime Database**. Quando o usuário aciona um botão no app, a requisição é enviada para a nuvem. O programa em Python, que roda no computador, detecta essa atualização em tempo real e repassa o comando físico para o elevador através da conexão Bluetooth. 🔄
+## ⚙️ Funcionamento do Sistema
 
-# Demonstração Visual
-* App:
-<img width="717" height="1600" alt="33bf658a-2ea3-4210-83ef-e24c5d0aecf8" src="https://github.com/user-attachments/assets/e95c6c06-d411-40c5-bd93-6341fa7779c8" />
-<img width="717" height="1600" alt="93c39896-e658-46fc-b465-2d34d19a39c0" src="https://github.com/user-attachments/assets/a190b41a-d431-4372-88ed-f4072a787c97" />
+A arquitetura do projeto opera de forma híbrida, garantindo flexibilidade tanto para operação à distância quanto para controle direto junto ao equipamento:
 
-* Python:
-<img width="956" height="499" alt="image" src="https://github.com/user-attachments/assets/9817e358-dace-41b6-a196-d1ca497027e9" />
+- **Controle Remoto (Android):** Aplicativo mobile que envia comandos de operação (subida, descida e parada) e acompanha o estado atual do elevador pela nuvem.
+- **Controle Local (Python):** Aplicação executada localmente junto ao sistema de atuação, responsável por sincronizar os comandos recebidos do Firebase com o hardware e permitir a operação local.
+- **Comunicação em Nuvem (Firebase):** Ponte de comunicação em tempo real entre o aplicativo Android e o módulo Python, mantendo os estados e comandos atualizados instantaneamente.
 
-## 🛠️ Linguagens, Plataformas e Ferramentas
-* 🐍 **Linguagem Principal:** Python.
-* 🖼️ **Interface Gráfica:** Tkinter (ferramenta nativa do Python para criação de telas e botões).
-* 📻 **Comunicação de Hardware:** PySerial (biblioteca utilizada para enviar os comandos via porta Bluetooth).
-* 🔥 **Integração Web:** Firebase (banco de dados na nuvem) e a biblioteca `requests`.
-* ⏱️ **Gerenciamento de Processos:** Biblioteca `threading` (usada para executar múltiplas tarefas ao mesmo tempo).
+---
 
-## 💡 O Maior Desafio e Como Foi Resolvido
-Durante o desenvolvimento, o maior desafio foi fazer com que o programa gerenciasse a conexão Bluetooth com o elevador e a recepção de dados da dados. 🧩
+## 📸 Imagens do Projeto
 
-Para resolver esse problema utilizei o Gemini como forma de auxilio/apoio. Dessa forma, consegui fazer a aplicação escutar a nuvem de forma invisível, deixando a interface principal totalmente livre e responsiva para o usuário. 🚀
+### Aplicativo Android (Controle Remoto)
+![Tela do Aplicativo Android]<img width="1080" height="2408" alt="1000081312" src="https://github.com/user-attachments/assets/f0ec6b64-28dd-405a-ab86-7e7997dfad02" />
 
-## 📖 Instruções Básicas
 
-Para clonar e executar este projeto na sua máquina, siga os passos abaixo:
+### Interface / Sistema Local (Python)
+![Sistema Local Python]<img width="960" height="504" alt="image" src="https://github.com/user-attachments/assets/c291a4fd-a15f-4dfe-b581-bfa439cbfaba" />
 
-1. **Clone o repositório:** 📂
-   Abra o seu terminal (Prompt de Comando ou Git Bash) e digite:
-   ```bash
-   git clone [https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git](https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git)
+
+---
+
+## 📁 Estrutura do Repositório
+
+```text
+├── android/        # Código-fonte do aplicativo mobile Android
+├── assets/         # Imagens e capturas de tela do projeto
+├── python/         # Scripts de controle local e integração com Firebase/hardware
+└── README.md       # Documentação do projeto
+```
+
+---
+
+## 🚀 Como Configurar e Executar
+
+### 1. Clonar o repositório
+```bash
+git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
+cd seu-repositorio
+```
+
+### 2. Configurar o Firebase
+1. Crie um projeto no [Console do Firebase](https://console.firebase.google.com/) e ative o **Realtime Database** (ou Firestore, conforme sua implementação).
+2. **No Android:** Baixe o arquivo `google-services.json` e adicione-o na pasta `app/` do projeto Android.
+3. **No Python:** Gere a chave privada da conta de serviço (`.json`) nas configurações do projeto no Firebase e salve-a no diretório correspondente da aplicação Python.
+
+### 3. Executar a aplicação Python
+```bash
+cd python
+pip install firebase-admin
+python main.py
+```
+*(Ajuste o nome do arquivo principal e as dependências conforme os arquivos da sua pasta `python/`.)*
+
+### 4. Executar o aplicativo Android
+1. Abra a pasta `android/` no **Android Studio**.
+2. Aguarde a sincronização do Gradle.
+3. Compile e execute em um dispositivo físico ou emulador.
+
+---
+
+## 🔒 Aviso de Segurança (Firebase)
+
+> **Atenção:** Nunca envie chaves privadas ou arquivos de credenciais sensíveis (como `serviceAccountKey.json` ou chaves de API restritas) para repositórios públicos no GitHub.
+> * Adicione esses arquivos ao seu `.gitignore`.
+> * Configure as **Regras de Segurança (Security Rules)** no Firebase para evitar acessos não autorizados ao banco de dados.
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Gabriel Rubbo**
